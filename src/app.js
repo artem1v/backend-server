@@ -3,6 +3,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+const userRoutes = require('./routes/userRoutes');
+const bookRoutes = require('./routes/bookRoutes');
+
 const app = express();
 const PORT = process.env.PORT || 3005;
 
@@ -10,31 +13,35 @@ const PORT = process.env.PORT || 3005;
 app.use(cors());
 app.use(express.json());
 
-// Простое логирование middleware
+// Логирование middleware
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} - ${req.method} ${req.originalUrl}`);
   next();
 });
 
 // Подключение к MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/library')
-  .then(() => console.log('Connected to MongoDB'))
-  .catch(err => console.error('MongoDB connection error:', err));
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/library', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
+  .then(() => console.log('✅ Connected to MongoDB'))
+  .catch(err => console.error('❌ MongoDB connection error:', err));
 
-// Базовые роуты для проверки
+// Базовый маршрут
 app.get('/', (req, res) => {
-  res.json({ message: 'Library API is running!' });
+  res.json({ 
+    message: 'Library API is running!',
+    version: '1.0.0',
+    endpoints: {
+      users: '/users',
+      books: '/books'
+    }
+  });
 });
 
-// Роуты для книг (временно)
-app.get('/api/books', (req, res) => {
-  res.json({ message: 'Books endpoint' });
-});
-
-// Роуты для пользователей (временно)
-app.get('/api/users', (req, res) => {
-  res.json({ message: 'Users endpoint' });
-});
+// API роуты
+app.use('/users', userRoutes);
+app.use('/books', bookRoutes);
 
 // Обработка 404
 app.use((req, res) => {
@@ -48,6 +55,6 @@ app.use((err, req, res, next) => {
 });
 
 // Запуск сервера
-app.listen(PORT, () => {
-  console.log(`Server is running on http://127.0.0.1:${PORT}`);
+app.listen(PORT, '127.0.0.1', () => {
+  console.log(`🚀 Server is running on http://127.0.0.1:${PORT}`);
 });
