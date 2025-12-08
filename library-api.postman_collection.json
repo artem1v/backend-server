@@ -1,0 +1,183 @@
+{
+  "info": {
+    "_postman_id": "library-api-fixed",
+    "name": "Library API Fixed",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "📚 Books Management",
+      "item": [
+        {
+          "name": "1. GET - Get all books",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/books"
+          }
+        },
+        {
+          "name": "2. GET - Get book by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/books/{{book_id}}"
+          }
+        },
+        {
+          "name": "3. POST - Create new book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Чистый код\",\n  \"author\": \"Роберт Мартин\",\n  \"year\": 2008\n}"
+            },
+            "url": "{{base_url}}/books"
+          }
+        },
+        {
+          "name": "4. PUT - Update book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Чистый код. Создание, анализ и рефакторинг\",\n  \"author\": \"Роберт Мартин\",\n  \"year\": 2008,\n  \"isAvailable\": true\n}"
+            },
+            "url": "{{base_url}}/books/{{book_id}}"
+          }
+        },
+        {
+          "name": "5. DELETE - Delete book",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/books/{{book_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Users Management",
+      "item": [
+        {
+          "name": "6. GET - Get all users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "7. GET - Get user by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}"
+          }
+        },
+        {
+          "name": "8. POST - Create new user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Артём\",\n  \"lastName\": \"Тестов\",\n  \"username\": \"artem12345\",\n  \"email\": \"artem@example.com\"\n}"
+            },
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "9. PUT - Update user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Артём Обновлённый\",\n  \"lastName\": \"Тестов\",\n  \"username\": \"artem.updated\",\n  \"email\": \"artem.updated@example.com\"\n}"
+            },
+            "url": "{{base_url}}/users/{{user_id}}"
+          }
+        },
+        {
+          "name": "10. DELETE - Delete user",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/users/{{user_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📖 Borrow/Return Operations",
+      "item": [
+        {
+          "name": "11. POST - Borrow a book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": \"{{book_id}}\"\n}"
+            },
+            "url": "{{base_url}}/users/{{user_id}}/borrow"
+          }
+        },
+        {
+          "name": "12. DELETE - Return a book",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/users/{{user_id}}/borrow/{{record_id}}"
+          }
+        },
+        {
+          "name": "13. GET - Get user's borrowed books",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/borrowed"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:3005"
+    },
+    {
+      "key": "user_id",
+      "value": ""
+    },
+    {
+      "key": "book_id",
+      "value": ""
+    },
+    {
+      "key": "record_id",
+      "value": ""
+    }
+  ]
+}
